@@ -1,5 +1,11 @@
 # 黑箱竞拍 · 线上联机版
 
+## 已上线地址
+
+**https://blackbox-auction-online.lihongda51162730.workers.dev**
+
+直接打开即可创建房间；把 `?room=房间码` 或 4 位房间码发给朋友。线上版由 Cloudflare Workers + Durable Objects 托管，使用 `wss://`。
+
 同一场暗标联机：2–4 名真人进同一个房间，看到同一个货柜和估值，轮流出价；不足 4 人时由 AI 补位。原有单文件单机版 `黑箱竞拍_完整版.html` 保持不变，不需要服务器。
 
 ## 本地运行
@@ -16,6 +22,8 @@ npm start
 
 ## 部署到 Render（免费计划）
 
+> Render 现在可能要求绑定信用卡才能创建服务；如果不想绑卡，直接用下面的 Cloudflare 部署方式，免费且不需要卡。
+
 1. 把整个项目推到 GitHub（仓库根目录要有 `package.json`、`online/`、`game/assets/`）。
 2. Render 控制台 → New → Blueprint，选这个仓库；根目录的 `render.yaml` 会创建 Web Service。
 3. 或者手动 New → Web Service：Build Command `npm install`，Start Command `node online/server.js`，Node 版本 20。
@@ -29,6 +37,19 @@ Render 免费实例会休眠，第一次打开可能要等几十秒；同一个�
 2. Railway 会读取根目录 `package.json`；启动命令是 `npm start`（等价于 `node online/server.js`）。
 3. Settings → Networking → Generate Domain，得到公网 URL。
 
+## 部署到 Cloudflare Workers（当前使用方式）
+
+项目已经包含 `wrangler.toml`、`cloudflare/worker.js`、`cloudflare/catalog.js`（从单机版数据生成），并把图片复制到 `online/public/assets/`。
+
+```bash
+npm install
+wrangler deploy
+```
+
+当前账号的 workers.dev 子域是 `lihongda51162730`，部署后得到的地址就是上面的已上线地址。Worker 用 Durable Object 保存房间和 WebSocket 连接，免费计划可运行；不依赖信用卡。
+
+如果换账号部署：先 `wrangler login`，然后按 Wrangler 提示注册 workers.dev 子域；Worker 名称可在 `wrangler.toml` 里改。
+
 ## 房间规则
 
 - 入场费按场次先付，未中标不退；成交后另算佣金 15%–22% 与交割费 5%–10%。
@@ -40,7 +61,7 @@ Render 免费实例会休眠，第一次打开可能要等几十秒；同一个�
 
 ## 已知边界
 
-- 房间和余额只存在服务器内存；**服务重启 / 免费实例休眠会丢房间**。要长期保存，需要接 Redis 或数据库。
+- 房间和余额只存在服务器内存；**服务重启 / Durable Object 被回收会丢房间**。要长期保存，需要接数据库或 Durable Object 持久化存储。
 - 目前没有账号、登录、匹配大厅、观战、聊天输入、防作弊和反代（生产级需要这些）；房间码是进入凭证。
 - 不是原单机存档的续接：联机房间是独立的 ¥400,000 起步世界，不读写单机存档。
 - 第一版联机先接入核心同场暗标、费用、AI 补位、行情/大漏和目标/破产；角色技能、付费抽检、每日任务、图鉴、强化暂未接入。

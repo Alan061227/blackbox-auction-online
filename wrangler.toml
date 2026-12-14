@@ -1,0 +1,17 @@
+name = "blackbox-auction-online"
+main = "cloudflare/worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[assets]
+directory = "./online/public"
+binding = "ASSETS"
+run_worker_first = true
+
+[[durable_objects.bindings]]
+name = "ROOMS"
+class_name = "AuctionRoom"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["AuctionRoom"]
