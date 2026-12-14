@@ -102,7 +102,7 @@
     if (!room) return '';
     return `<div class="ol-card ol-players">
       <h3>牌桌 <small>${room.players.length} 人 · 余额公开</small></h3>
-      ${room.players.map(p => {
+      <div class="ol-player-list">${room.players.map(p => {
         const status = [];
         if (p.isBot) status.push('AI');
         if (!p.connected && !p.isBot) status.push('离线');
@@ -114,7 +114,7 @@
           <div class="pc">${fmt(p.cash)}</div>
           <div class="ps">${p.alive ? (p.lotsWon ? '已拿 ' + p.lotsWon + ' 柜' : '尚未得手') : '已破产出局'}</div>
         </div>`;
-      }).join('')}
+      }).join('')}</div>
     </div>`;
   }
   function venueOptions(selected) {
