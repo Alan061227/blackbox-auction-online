@@ -1,0 +1,7 @@
+node_modules/
+.env
+.workbuddy/
+交接说明.md
+scripts/
+scripts/shots/
+scripts/.chrome-profile/

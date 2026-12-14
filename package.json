@@ -1,0 +1,15 @@
+{
+  "name": "blackbox-auction-online",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Blackbox Auction - same-room online sealed-bid multiplayer",
+  "scripts": {
+    "start": "node online/server.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
